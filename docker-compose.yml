@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # --- PostgreSQL Database Service ---
+  postgres:
+    image: postgres:18-alpine # Using a stable, smaller image
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: etl_db # The database where we will load the data
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persistent data volume
+
+  # --- Apache Airflow Webserver/Scheduler/Worker ---
+  # This setup uses the official Airflow image
+  airflow:
+    image: apache/airflow:2.7.2-python3.11
+    container_name: airflow_server
+    depends_on:
+      - postgres
+    environment:
+      # Airflow Configuration
+      AIRFLOW_CFG_SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/airflow # Internal Airflow DB
+      AIRFLOW_CFG_EXECUTOR: SequentialExecutor # Simple executor for local development
+      AIRFLOW_CFG_LOAD_EXAMPLES: 'False'
+      AIRFLOW_UID: 50000 # To avoid permission issues
+    ports:
+      - "8080:8080" # Airflow Web UI
+    volumes:
+      - ./dags:/opt/airflow/dags # Mount the dags folder
+      - ./scripts:/opt/airflow/scripts # Mount your ETL scripts
+      - ./logs:/opt/airflow/logs
+    command: webserver
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+    # Initialize Airflow (Run this once before starting)
+    # command: bash -c "airflow db migrate && airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin && airflow webserver"
+
+volumes:
+  pgdata:
