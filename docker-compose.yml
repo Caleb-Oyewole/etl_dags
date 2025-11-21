@@ -12,8 +12,6 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
-services:
-
   # --- Airflow Webserver (Persistent Service) ---
   airflow_webserver:
     image: apache/airflow:2.7.2-python3.11
