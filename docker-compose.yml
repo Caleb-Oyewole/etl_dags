@@ -1,44 +1,66 @@
 services:
   # --- PostgreSQL Database Service ---
   postgres:
-    image: postgres:18-alpine # Using a stable, smaller image
+    image: postgres:15-alpine
     container_name: postgres_db
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: etl_db # The database where we will load the data
+      POSTGRES_DB: airflow
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data # Persistent data volume
+      - pgdata:/var/lib/postgresql/data
 
-  # --- Apache Airflow Webserver/Scheduler/Worker ---
-  # This setup uses the official Airflow image
-  airflow:
+services:
+
+  # --- Airflow Webserver (Persistent Service) ---
+  airflow_webserver:
     image: apache/airflow:2.7.2-python3.11
-    container_name: airflow_server
+    container_name: airflow_webserver
     depends_on:
       - postgres
     environment:
-      # Airflow Configuration
-      AIRFLOW_CFG_SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/airflow # Internal Airflow DB
-      AIRFLOW_CFG_EXECUTOR: SequentialExecutor # Simple executor for local development
-      AIRFLOW_CFG_LOAD_EXAMPLES: 'False'
-      AIRFLOW_UID: 50000 # To avoid permission issues
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/etl_db
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      AIRFLOW_UID: 50000
+      # Using explicit gunicorn command and mounted webserver_config.py
     ports:
-      - "8080:8080" # Airflow Web UI
+      - "8080:8080"
     volumes:
-      - ./dags:/opt/airflow/dags # Mount the dags folder
-      - ./scripts:/opt/airflow/scripts # Mount your ETL scripts
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
       - ./logs:/opt/airflow/logs
-    command: webserver
+      - ./webserver_config.py:/opt/airflow/webserver_config.py
+    command: >
+      bash -c "gunicorn --config /opt/airflow/webserver_config.py --access-logfile - --error-logfile - --preload 'airflow.www.app:cached_app()'"
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
       interval: 30s
       timeout: 30s
       retries: 3
-    # Initialize Airflow (Run this once before starting)
-    # command: bash -c "airflow db migrate && airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin && airflow webserver"
+    restart: always
+
+  # --- Airflow Scheduler (Required for DAG processing) ---
+  airflow_scheduler:
+    image: apache/airflow:2.7.2-python3.11
+    container_name: airflow_scheduler
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/etl_db
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      AIRFLOW_UID: 50000
+      # scheduler does not need webserver config mounted, but keep webserver_config for consistency
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./logs:/opt/airflow/logs
+      - ./webserver_config.py:/opt/airflow/webserver_config.py
+    command: scheduler
+    restart: always
 
 volumes:
   pgdata:
