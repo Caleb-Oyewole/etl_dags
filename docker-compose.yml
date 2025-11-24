@@ -11,6 +11,10 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    command:
+      - "postgres"
+      - "-c"
+      - "password_encryption=md5"
 
   # --- Airflow Webserver (Persistent Service) ---
   airflow_webserver:
@@ -19,10 +23,11 @@ services:
     depends_on:
       - postgres
     environment:
-      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/etl_db
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/airflow
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
       AIRFLOW_UID: 50000
+      TMDB_API_KEY: dec254eb183ebbd168f6f97b70ab76be
       # Using explicit gunicorn command and mounted webserver_config.py
     ports:
       - "8080:8080"
@@ -47,10 +52,11 @@ services:
     depends_on:
       - postgres
     environment:
-      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/etl_db
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://user:password@postgres:5432/airflow
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
       AIRFLOW_UID: 50000
+      TMDB_API_KEY: dec254eb183ebbd168f6f97b70ab76be
       # scheduler does not need webserver config mounted, but keep webserver_config for consistency
     volumes:
       - ./dags:/opt/airflow/dags

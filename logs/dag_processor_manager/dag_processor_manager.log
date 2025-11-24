@@ -1,0 +1,230 @@
+[2025-11-21T02:34:07.063+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-21T02:34:07.087+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-21T02:34:07.094+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-21T02:34:07.106+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T02:34:07.160+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T02:39:07.903+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T02:39:08.686+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T02:44:07.774+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T02:44:08.101+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T02:49:07.800+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T02:49:12.033+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T02:54:08.270+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T02:54:08.431+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:19:30.238+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-21T03:19:30.242+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-21T03:19:30.244+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-21T03:19:30.255+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:19:30.274+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:24:30.627+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:24:30.773+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:29:30.965+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:29:30.980+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:34:31.519+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:34:31.529+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:39:31.532+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:39:31.575+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:44:32.071+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:44:32.187+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:49:32.399+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:49:32.420+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T03:54:00.730+0000] {manager.py:469} INFO - Exiting gracefully upon receiving signal 15
+[2025-11-21T03:56:19.414+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-21T03:56:19.417+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-21T03:56:19.419+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-21T03:56:19.422+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T03:56:19.440+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:01:20.010+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:01:20.190+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:06:20.933+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:06:21.407+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:07:49.417+0000] {manager.py:469} INFO - Exiting gracefully upon receiving signal 15
+[2025-11-21T04:10:21.198+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-21T04:10:21.202+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-21T04:10:21.205+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-21T04:10:21.208+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:10:21.228+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:15:21.710+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:15:21.832+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:20:21.957+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:20:21.970+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:25:22.271+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:25:22.298+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:30:22.750+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:30:22.786+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:35:23.501+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:35:23.515+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:40:23.997+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:40:24.065+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:45:24.080+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:45:24.113+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:50:24.184+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-21T04:50:24.196+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-21T04:52:57.530+0000] {manager.py:469} INFO - Exiting gracefully upon receiving signal 15
+[2025-11-24T01:19:25.009+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-24T01:19:25.013+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-24T01:19:25.015+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-24T01:19:25.018+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-24T01:19:25.032+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-24T01:24:25.840+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-24T01:24:25.917+0000] {manager.py:758} INFO - There are 0 files in /opt/airflow/dags
+[2025-11-24T01:28:10.207+0000] {manager.py:469} INFO - Exiting gracefully upon receiving signal 15
+[2025-11-24T01:28:49.469+0000] {manager.py:487} INFO - Processing files using up to 2 processes at a time 
+[2025-11-24T01:28:49.477+0000] {manager.py:488} INFO - Process each file at most once every 30 seconds
+[2025-11-24T01:28:49.482+0000] {manager.py:489} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2025-11-24T01:28:49.485+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-24T01:28:49.527+0000] {manager.py:758} INFO - There are 1 files in /opt/airflow/dags
+[2025-11-24T01:28:50.800+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                               PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  ----------
+/opt/airflow/dags/tmdb_movies_etl.py     27  0.69s             0           0
+================================================================================
+[2025-11-24T01:29:18.695+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  17.51s          2025-11-24T01:29:07
+================================================================================
+[2025-11-24T01:29:46.111+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.24s           2025-11-24T01:29:38
+================================================================================
+[2025-11-24T01:30:13.727+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  2.64s           2025-11-24T01:30:11
+================================================================================
+[2025-11-24T01:30:41.495+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  2.64s           2025-11-24T01:30:11
+================================================================================
+[2025-11-24T01:31:09.263+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.33s           2025-11-24T01:30:43
+================================================================================
+[2025-11-24T01:31:37.321+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.35s           2025-11-24T01:31:14
+================================================================================
+[2025-11-24T01:32:05.843+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  -0.61s          2025-11-24T01:31:44
+================================================================================
+[2025-11-24T01:32:33.787+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  0.98s           2025-11-24T01:32:16
+================================================================================
+[2025-11-24T01:33:01.891+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.31s           2025-11-24T01:32:47
+================================================================================
+[2025-11-24T01:33:29.381+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  2.65s           2025-11-24T01:33:21
+================================================================================
+[2025-11-24T01:33:49.595+0000] {manager.py:755} INFO - Searching for files in /opt/airflow/dags
+[2025-11-24T01:33:49.709+0000] {manager.py:758} INFO - There are 1 files in /opt/airflow/dags
+[2025-11-24T01:33:56.824+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.85s           2025-11-24T01:33:53
+================================================================================
+[2025-11-24T01:34:24.490+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                               PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py     63  0.60s             1           0  1.85s           2025-11-24T01:33:53
+================================================================================
+[2025-11-24T01:34:52.677+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  1.96s           2025-11-24T01:34:25
+================================================================================
+[2025-11-24T01:35:20.120+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  -0.63s          2025-11-24T01:34:55
+================================================================================
+[2025-11-24T01:35:47.734+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  4.01s           2025-11-24T01:35:29
+================================================================================
+[2025-11-24T01:36:15.230+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  6.23s           2025-11-24T01:36:06
+================================================================================
+[2025-11-24T01:36:41.816+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  3.82s           2025-11-24T01:36:40
+================================================================================
+[2025-11-24T01:37:10.500+0000] {manager.py:887} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                             PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run
+------------------------------------  -----  ---------  --------  ----------  --------------  -------------------
+/opt/airflow/dags/tmdb_movies_etl.py                           1           0  3.82s           2025-11-24T01:36:40
+================================================================================
