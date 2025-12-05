@@ -10,6 +10,7 @@ from datetime import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.utils.dates import days_ago
+import psycopg2
 
 # Configuration
 TMDB_API_KEY = os.getenv('TMDB_API_KEY')
@@ -112,37 +113,78 @@ def clean_movies(**context):
 
 
 def load_movies(**context):
-    """Load movies to CSV (or database)"""
-    print("Loading movies to storage...")
-    
+    """Load movies to PostgreSQL database"""
+    print("Loading movies to PostgreSQL database...")
+
     ti = context['task_instance']
     movies = ti.xcom_pull(key='cleaned_movies', task_ids='clean_movies')
-    
+
     if not movies:
         print("No movies to load")
         return 0
-    
-    # Create DataFrame
-    df = pd.DataFrame(movies)
-    
-    # Save to CSV in data directory
-    output_dir = '/opt/airflow/data'
-    os.makedirs(output_dir, exist_ok=True)
-    
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    output_file = f"{output_dir}/movies_{timestamp}.csv"
-    
-    df.to_csv(output_file, index=False)
-    print(f"✓ Saved {len(df)} movies to {output_file}")
-    
-    # Print summary
-    print(f"\nData Summary:")
-    print(f"  Total movies: {len(df)}")
-    print(f"  Avg popularity: {df['popularity'].mean():.2f}")
-    print(f"  Avg rating: {df['vote_average'].mean():.2f}/10")
-    print(f"  Date range: {df['release_date'].min()} to {df['release_date'].max()}")
-    
-    return len(df)
+
+    # Database connection details
+    db_config = {
+        'dbname': os.getenv('POSTGRES_DB', 'airflow'),
+        'user': os.getenv('POSTGRES_USER', 'user'),
+        'password': os.getenv('POSTGRES_PASSWORD', 'password'),
+        'host': os.getenv('POSTGRES_HOST', 'postgres'),
+        'port': int(os.getenv('POSTGRES_PORT', 5432))
+    }
+
+    # Connect to PostgreSQL
+    try:
+        conn = psycopg2.connect(**db_config)
+        cursor = conn.cursor()
+
+        # Ensure table exists
+        create_table_query = """
+        CREATE TABLE IF NOT EXISTS movies (
+            id SERIAL PRIMARY KEY,
+            movie_id INT NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            release_date DATE NOT NULL,
+            popularity FLOAT NOT NULL,
+            vote_average FLOAT NOT NULL,
+            vote_count INT NOT NULL,
+            overview TEXT,
+            genre_ids TEXT
+        );
+        """
+        cursor.execute(create_table_query)
+        conn.commit()
+
+        # Insert data
+        insert_query = """
+        INSERT INTO movies (movie_id, title, release_date, popularity, vote_average, vote_count, overview, genre_ids)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+        """
+
+        for movie in movies:
+            cursor.execute(insert_query, (
+                movie['id'],
+                movie['title'],
+                movie['release_date'],
+                movie['popularity'],
+                movie['vote_average'],
+                movie['vote_count'],
+                movie['overview'],
+                str(movie['genre_ids'])
+            ))
+
+        conn.commit()
+        print(f"✓ Loaded {len(movies)} movies into the database.")
+
+    except Exception as e:
+        print(f"Error loading movies to database: {e}")
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return len(movies)
 
 
 # Define tasks
